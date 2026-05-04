@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chinita Intimates - Comodoro Rivadavia</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd9 100%);
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .logo {
+            font-size: 2.5em;
+            color: #e91e63;
+            font-weight: bold;
+            margin: 0;
+        }
+        .subtitle {
+            color: #ad1457;
+            margin: 5px 0 0 0;
+            font-size: 1.1em;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+        input[type="text"], input[type="number"], input[type="file"], select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #f8bbd9;
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #e91e63;
+        }
+        #preview {
+            max-width: 100%;
+            max-height: 300px;
+            margin-top: 10px;
+            border-radius: 10px;
+            display: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, #e91e63, #f06292);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        button:hover {
+            transform: translateY(-2px);
+        }
+        .producto-preview {
+            margin-top: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, #fce4ec, #f3e5f5);
+            border-radius: 15px;
+            border: 2px solid #f8bbd9;
+            display: none;
+            text-align: center;
+        }
+        .producto-preview img {
+            max-width: 100%;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+        .producto-titulo {
+            color: #ad1457;
+            font-size: 1.5em;
+            margin: 10px 0;
+        }
+        .precio {
+            font-size: 1.8em;
+            color: #e91e63;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        .location {
+            color: #666;
+            font-style: italic;
+        }
+        .productos-lista {
+            background: #fff3e0;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        @media (max-width: 480px) {
+            .container { padding: 20px; }
+            .logo { font-size: 2em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="logo">👙 Chinita Intimates</h1>
+            <p class="subtitle">Pijamas • Bodys • Lencería • Less<br><small>Comodoro Rivadavia, Chubut</small></p>
+        </div>
+        
+        <form id="productoForm">
+            <div class="form-group">
+                <label for="nombre">📦 Nombre del producto:</label>
+                <input type="text" id="nombre" placeholder="Ej: Pijama de satén rosa" required>
+            </div>
+            <div class="form-group">
+                <label for="categoria">🏷️ Categoría:</label>
+                <select id="categoria" required>
+                    <option value="">Seleccionar...</option>
+                    <option value="Pijamas">Pijamas</option>
+                    <option value="Bodys">Bodys</option>
+                    <option value="Lencería">Lencería</option>
+                    <option value="Less">Less</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="precio">💰 Precio (ARS):</label>
+                <input type="number" id="precio" step="0.01" min="0" placeholder="Ej: 8500" required>
+            </div>
+            <div class="form-group">
+                <label for="foto">📸 Foto del producto:</label>
+                <input type="file" id="foto" accept="image/*" required>
+                <img id="preview" alt="Vista previa del producto">
+            </div>
+            <button type="submit">✨ ¡Publicar en Chinita Intimates! ✨</button>
+        </form>
+        
+        <div id="resultado" class="producto-preview"></div>
+    </div>
+
+    <script>
+        const fotoInput = document.getElementById('foto');
+        const preview = document.getElementById('preview');
+        const form = document.getElementById('productoForm');
+        const resultado = document.getElementById('resultado');
+
+        fotoInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nombre = document.getElementById('nombre').value;
+            const categoria = document.getElementById('categoria').value;
+            const precio = document.getElementById('precio').value;
+            const fotoSrc = preview.src;
+
+            resultado.innerHTML = `
+                <h3>✅ ¡Producto publicado en Chinita Intimates!</h3>
+                <img src="${fotoSrc}" alt="${nombre}">
+                <div class="producto-titulo">${nombre}</div>
+                <div class="precio">$${parseFloat(precio).toFixed(2)}</div>
+                <div>${categoria} • Comodoro Rivadavia</div>
+                <div class="productos-lista">
+                    <strong>Otros productos:</strong> Pijamas, Bodys, Lencería, Less
+                </div>
+                <p>💬 ¡Copiá esta info para WhatsApp o Instagram!</p>
+            `;
+            resultado.style.display = 'block';
+            form.reset();
+            preview.style.display = 'none';
+            window.scrollTo(0, resultado.offsetTop);
+        });
+    </script>
+</body>
+</html>
